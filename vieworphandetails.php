@@ -3,11 +3,13 @@ include 'config.php';
 include 'includes/header.php';
 
 if (isset($_GET['orphanid'])) {
-    $orphanid = $conn->real_escape_string($_GET['orphanid']);
-    $orphandetails = $conn->query("SELECT * FROM gecodorphans WHERE orphanid='$orphanid'");
+    $stmt = $conn->prepare("SELECT * FROM gecodorphans WHERE orphanid = ?");
+    $stmt->bind_param("i", $_GET['orphanid']);
+    $stmt->execute();
+    $orphandetails = $stmt->get_result();
 
     if (!$orphandetails || mysqli_num_rows($orphandetails) === 0) {
-        echo "<script>window.location.href='Orphans.php';</script>";
+        header("Location: Orphans.php");
         exit;
     }
 
@@ -174,7 +176,7 @@ if (isset($_GET['orphanid'])) {
                     <h2>Other Children Also Waiting</h2>
                     <div class="owl-carousel related-slider">
                         <?php
-                        $orphandetailswaiting = $conn->query("SELECT * FROM gecodorphans");
+                        $orphandetailswaiting = $conn->query("SELECT * FROM gecodorphans LIMIT 12");
                         while ($rows = mysqli_fetch_array($orphandetailswaiting)) {
                             $wNames  = htmlspecialchars($rows['orphanNames']);
                             $wImg    = htmlspecialchars($rows['orphanImage']);

@@ -5,8 +5,10 @@ $pageTitle    = 'Road Map | GECOD Initiative Uganda';
 $pageDesc     = 'Read GECOD Initiative\'s development road map posts and strategic plans for Uganda.';
 $pageKeywords = 'GECOD road map, development Uganda, NGO strategy Uganda';
 if (isset($_GET['id'])) {
-    $rid   = $conn->real_escape_string($_GET['id']);
-    $rmeta = $conn->query("SELECT Title, content FROM gecodroadmap WHERE recordid='$rid'");
+    $rstmt = $conn->prepare("SELECT Title, content FROM gecodroadmap WHERE recordid = ?");
+    $rstmt->bind_param("i", $_GET['id']);
+    $rstmt->execute();
+    $rmeta = $rstmt->get_result();
     if ($rmeta && $rmeta->num_rows > 0) {
         $rrow      = $rmeta->fetch_assoc();
         $pageTitle = htmlspecialchars($rrow['Title']) . ' | GECOD Road Map';
@@ -16,22 +18,28 @@ if (isset($_GET['id'])) {
 include 'includes/header.php';
 
 if (isset($_GET['id'])) {
-    $recordid = $conn->real_escape_string($_GET['id']);
-    $result   = $conn->query("SELECT * FROM gecodroadmap WHERE recordid='$recordid'");
+    $rstmt2 = $conn->prepare("SELECT * FROM gecodroadmap WHERE recordid = ?");
+    $rstmt2->bind_param("i", $_GET['id']);
+    $rstmt2->execute();
+    $result = $rstmt2->get_result();
 
     if (!$result || mysqli_num_rows($result) === 0) {
-        echo "<script>window.location.href='Road Map.php';</script>";
+        header("Location: Road Map.php");
         exit;
     }
 
     $post    = $result->fetch_assoc();
+    $recordid = (int)$post['recordid'];
     $title   = htmlspecialchars($post['Title']);
     $content = htmlspecialchars($post['content']);
     $img     = htmlspecialchars($post['image']);
     $date    = !empty($post['uploadDate']) ? date('F j, Y', strtotime($post['uploadDate'])) : '';
 
     // Fetch other posts for the sidebar (exclude current)
-    $others = $conn->query("SELECT * FROM gecodroadmap WHERE recordid != '$recordid' ORDER BY uploadDate DESC LIMIT 4");
+    $ostmt = $conn->prepare("SELECT * FROM gecodroadmap WHERE recordid != ? ORDER BY uploadDate DESC LIMIT 4");
+    $ostmt->bind_param("i", $recordid);
+    $ostmt->execute();
+    $others = $ostmt->get_result();
 ?>
 
 <!-- Page Header Start -->
@@ -164,7 +172,7 @@ if (isset($_GET['id'])) {
                     <!-- Sponsor a Child Widget -->
                     <div class="sidebar-widget">
                         <h2 class="widget-title">Sponsor a Child</h2>
-                        <p>For just <strong>$38/month</strong> you can sponsor a child's education, meals, and medical care through GECOD Initiative.</p>
+                        <p>For just <strong>$50/month</strong> you can sponsor a child's education, meals, and medical care through GECOD Initiative.</p>
                         <a href="Orphans.php" class="btn-choose-me" style="text-decoration:none;">
                             <i class="fa fa-child"></i> Meet the Children
                         </a>

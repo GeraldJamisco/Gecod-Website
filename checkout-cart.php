@@ -94,7 +94,7 @@ if (isset($_POST['submitCart'])) {
                     <h2>Children Waiting for Support</h2>
                     <div class="owl-carousel related-slider">
                         <?php
-                        $bodmembers = $conn->query("SELECT * FROM gecodorphans");
+                        $bodmembers = $conn->query("SELECT * FROM gecodorphans LIMIT 12");
                         while ($rows = mysqli_fetch_array($bodmembers)) {
                             $ophanid = $rows['orphanid'];
                             $names = $rows['orphanNames'];

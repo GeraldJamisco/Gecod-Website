@@ -78,10 +78,10 @@ include 'includes/header.php';
                     $typeClass = 'job-type-default';
                     if (!empty($hiringType)) {
                         $ht = strtolower($hiringType);
-                        if (str_contains($ht, 'full')) $typeClass = 'job-type-full';
-                        elseif (str_contains($ht, 'part')) $typeClass = 'job-type-part';
-                        elseif (str_contains($ht, 'vol')) $typeClass = 'job-type-vol';
-                        elseif (str_contains($ht, 'intern')) $typeClass = 'job-type-intern';
+                        if (strpos($ht, 'full') !== false) $typeClass = 'job-type-full';
+                        elseif (strpos($ht, 'part') !== false) $typeClass = 'job-type-part';
+                        elseif (strpos($ht, 'vol') !== false) $typeClass = 'job-type-vol';
+                        elseif (strpos($ht, 'intern') !== false) $typeClass = 'job-type-intern';
                     }
 
                     echo '

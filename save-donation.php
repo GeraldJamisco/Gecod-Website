@@ -14,12 +14,12 @@ if (!$data) {
     echo json_encode(['success' => false, 'error' => 'No data']); exit;
 }
 
-$donorName  = $conn->real_escape_string(isset($data['donor_name'])      ? $data['donor_name']      : '');
-$donorEmail = $conn->real_escape_string(isset($data['donor_email'])     ? $data['donor_email']     : '');
-$amount     = round((float)(isset($data['amount'])                      ? $data['amount']          : 0), 2);
-$txnId      = $conn->real_escape_string(isset($data['txn_id'])          ? $data['txn_id']          : '');
-$status     = $conn->real_escape_string(isset($data['status'])          ? $data['status']          : 'COMPLETED');
-$refLabel   = $conn->real_escape_string(isset($data['reference_label']) ? $data['reference_label'] : '');
+$donorName  = isset($data['donor_name'])      ? trim($data['donor_name'])      : '';
+$donorEmail = isset($data['donor_email'])     ? trim($data['donor_email'])     : '';
+$amount     = round((float)(isset($data['amount']) ? $data['amount'] : 0), 2);
+$txnId      = isset($data['txn_id'])          ? trim($data['txn_id'])          : '';
+$status     = isset($data['status'])          ? trim($data['status'])          : 'COMPLETED';
+$refLabel   = isset($data['reference_label']) ? trim($data['reference_label']) : '';
 $validTypes = ['general', 'event', 'child_sponsorship'];
 $type       = in_array(isset($data['type']) ? $data['type'] : '', $validTypes) ? $data['type'] : 'general';
 
@@ -28,18 +28,22 @@ if ($amount <= 0 || empty($txnId)) {
 }
 
 // Insert into unified donations table
-$conn->query("INSERT INTO donations
+$stmt = $conn->prepare("INSERT INTO donations
     (donor_name, donor_email, amount, currency, donation_type, reference_label, paypal_txn_id, paypal_status, donated_at)
-    VALUES
-    ('{$donorName}', '{$donorEmail}', {$amount}, 'USD', '{$type}', '{$refLabel}', '{$txnId}', '{$status}', NOW())");
+    VALUES (?, ?, ?, 'USD', ?, ?, ?, ?, NOW())");
+$stmt->bind_param("ssdssss", $donorName, $donorEmail, $amount, $type, $refLabel, $txnId, $status);
+if (!$stmt->execute()) {
+    echo json_encode(['success' => false, 'error' => 'Failed to record donation']); exit;
+}
 
 // If child sponsorship, also record in paypalsponsors for existing audit
 if ($type === 'child_sponsorship' && !empty($data['orphan_id'])) {
     $orphanId = (int)$data['orphan_id'];
-    $conn->query("INSERT INTO paypalsponsors
+    $stmt2 = $conn->prepare("INSERT INTO paypalsponsors
         (orphanid, donor_name, amountSponsored, currency, payment_id, paymentDate)
-        VALUES
-        ({$orphanId}, '{$donorName}', {$amount}, 'USD', '{$txnId}', NOW())");
+        VALUES (?, ?, ?, 'USD', ?, NOW())");
+    $stmt2->bind_param("isds", $orphanId, $donorName, $amount, $txnId);
+    $stmt2->execute();
 }
 
 echo json_encode(['success' => true]);

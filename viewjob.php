@@ -5,8 +5,10 @@ $pageTitle    = 'Careers & Jobs | GECOD Initiative Uganda';
 $pageDesc     = 'Explore job openings and volunteer opportunities at GECOD Initiative Uganda.';
 $pageKeywords = 'NGO jobs Uganda, GECOD careers, volunteer Uganda';
 if (isset($_GET['jobid'])) {
-    $jid  = $conn->real_escape_string($_GET['jobid']);
-    $jmeta = $conn->query("SELECT job_title, JobDescription FROM jobcareer WHERE recordid='$jid'");
+    $jstmt = $conn->prepare("SELECT job_title, JobDescription FROM jobcareer WHERE recordid = ?");
+    $jstmt->bind_param("i", $_GET['jobid']);
+    $jstmt->execute();
+    $jmeta = $jstmt->get_result();
     if ($jmeta && $jmeta->num_rows > 0) {
         $jrow      = $jmeta->fetch_assoc();
         $pageTitle = htmlspecialchars($jrow['job_title']) . ' | GECOD Initiative Careers';
@@ -16,8 +18,10 @@ if (isset($_GET['jobid'])) {
 include 'includes/header.php';
 
 if (isset($_GET['jobid'])) {
-    $this_jobid = $conn->real_escape_string($_GET['jobid']);
-    $result     = $conn->query("SELECT * FROM jobcareer WHERE recordid = '$this_jobid'");
+    $jstmt2 = $conn->prepare("SELECT * FROM jobcareer WHERE recordid = ?");
+    $jstmt2->bind_param("i", $_GET['jobid']);
+    $jstmt2->execute();
+    $result = $jstmt2->get_result();
 
     if (!$result || mysqli_num_rows($result) === 0) {
         echo '<div class="container" style="padding: 60px 15px; text-align:center;">

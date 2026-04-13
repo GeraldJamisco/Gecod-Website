@@ -62,36 +62,31 @@ include 'config.php';
 
 
 if (isset($_POST['submit'])) {
-    $mmails = $conn->real_escape_string(trim(isset($_POST['email'])    ? $_POST['email']    : ''));
+    $mmails = trim(isset($_POST['email'])    ? $_POST['email']    : '');
     $pwd    = trim(isset($_POST['password']) ? $_POST['password'] : '');
 
     if (empty($mmails) || empty($pwd)) {
         echo '<div class="container"><div class="alert alert-danger mt-3">Please enter your email and password.</div></div>';
     } else {
-        // Fetch by email only so we can do proper password comparison
-        $send = $conn->query("SELECT * FROM gecodusers WHERE gecodUname='$mmails'");
+        // Use prepared statement to prevent SQL injection
+        $stmt = $conn->prepare("SELECT * FROM gecodusers WHERE gecodUname = ?");
+        $stmt->bind_param("s", $mmails);
+        $stmt->execute();
+        $send = $stmt->get_result();
 
         if ($send && mysqli_num_rows($send) > 0) {
             $user        = $send->fetch_assoc();
             $storedHash  = $user['gecodUpassword'];
             $authenticated = false;
 
-            // 1. Try modern bcrypt first
+            // Verify using bcrypt only
             if (password_verify($pwd, $storedHash)) {
                 $authenticated = true;
-            }
-            // 2. Legacy MD5 fallback — auto-upgrade to bcrypt on success
-            elseif ($storedHash === md5($pwd)) {
-                $authenticated = true;
-                $newHash = $conn->real_escape_string(password_hash($pwd, PASSWORD_BCRYPT));
-                $conn->query("UPDATE gecodusers SET gecodUpassword='$newHash' WHERE gecodUname='$mmails'");
-                $storedHash = $newHash;
             }
 
             if ($authenticated) {
                 session_regenerate_id(true);
-                $_SESSION['gecodmail']     = $mmails;
-                $_SESSION['gecodpassword'] = $storedHash;
+                $_SESSION['gecodmail'] = $mmails;
                 echo "<script>window.location.href='dashboard.php';</script>";
             } else {
                 echo '<div class="container"><div class="alert alert-danger mt-3">Wrong credentials. Please try again.</div></div>';

@@ -13,7 +13,7 @@ include 'includes/header.php';
         <div class="owl-carousel">
             <div class="carousel-item">
                 <div class="carousel-img">
-                    <img src="img/carousel-1.jpg" alt="Image">
+                    <img src="img/carousel-1.jpg" alt="GECOD Initiative - Supporting vulnerable children in Uganda">
                 </div>
                 <div class="carousel-text">
                     <h1>Let's be kind for children and the vulnerable</h1>
@@ -30,7 +30,7 @@ include 'includes/header.php';
             </div>
             <div class="carousel-item">
                 <div class="carousel-img">
-                    <img src="img/carousel-2.jpg" alt="Image">
+                    <img src="img/carousel-2.jpg" alt="Get involved - lend a helping hand to communities in Uganda">
                 </div>
                 <div class="carousel-text">
                     <h1>Get Involved — Lend a Helping Hand</h1>
@@ -48,7 +48,7 @@ include 'includes/header.php';
             </div>
             <div class="carousel-item">
                 <div class="carousel-img">
-                    <img src="img/carousel-3.jpg" alt="Image">
+                    <img src="img/carousel-3.jpg" alt="Bringing smiles to thousands of children - GECOD Initiative Uganda">
                 </div>
                 <div class="carousel-text">
                     <h1>Bringing Smiles to Thousands of Children</h1>
@@ -68,7 +68,7 @@ include 'includes/header.php';
             <!-- here two more to see if they will work  -->
             <div class="carousel-item">
                 <div class="carousel-img">
-                    <img src="img/LAUNCHING ADOLESCENT GIRLS POWER PROGRAM (AGPP) IN LYANTONDE TC.jpeg" alt="Image">
+                    <img src="img/LAUNCHING ADOLESCENT GIRLS POWER PROGRAM (AGPP) IN LYANTONDE TC.jpeg" alt="Launching Adolescent Girls Power Program in Lyantonde Town Council">
                 </div>
                 <div class="carousel-text">
                     <h1>Adolescent Girls Programs</h1>
@@ -86,7 +86,7 @@ include 'includes/header.php';
             <!-- here two more to see if they will work  -->
             <div class="carousel-item">
                 <div class="carousel-img">
-                    <img src="img/Certificate of appreciation in recognition of its outstanding performance and contribution towards health service delivery especially HIV programming.jpg" alt="Image">
+                    <img src="img/Certificate of appreciation in recognition of its outstanding performance and contribution towards health service delivery especially HIV programming.jpg" alt="GECOD Initiative certificate of appreciation for HIV health service delivery">
                 </div>
                 <div class="carousel-text">
                     <h1>Health Programs HIV Help</h1>
@@ -104,7 +104,7 @@ include 'includes/header.php';
             <!-- here two more to see if they will work  -->
             <div class="carousel-item">
                 <div class="carousel-img">
-                    <img src="img/Basic needs support.jpg" alt="Image">
+                    <img src="img/Basic needs support.jpg" alt="GECOD Initiative providing clothes and basic needs to vulnerable children in Kaliiro">
                 </div>
                 <div class="carousel-text">
                     <h1>Basic needs support</h1>
@@ -122,7 +122,7 @@ include 'includes/header.php';
             <!-- here two more to see if they will work  -->
             <div class="carousel-item">
                 <div class="carousel-img">
-                    <img src="img/Adolescent Girls Power Analysis.jpg" alt="Image">
+                    <img src="img/Adolescent Girls Power Analysis.jpg" alt="Adolescent Girls Power Analysis in Schools - Lyantonde Uganda">
                 </div>
                 <div class="carousel-text">
                     <h1>Adolescent Girls Power Analysis - in Schools</h1>
@@ -139,7 +139,7 @@ include 'includes/header.php';
             </div>
             <div class="carousel-item">
                 <div class="carousel-img">
-                    <img src="img/SANITATION & HYGIENE PROMOTION.jpg" alt="Image">
+                    <img src="img/SANITATION & HYGIENE PROMOTION.jpg" alt="Sanitation and hygiene promotion - menstrual hygiene training for adolescent girls in Lyantonde">
                 </div>
                 <div class="carousel-text">
                     <h1>Sanitation & hygiene Promotion</h1>
@@ -632,8 +632,8 @@ include 'includes/header.php';
                 <p>
                    ' . $eventcontent . '
                 </p>
-                <a class="btn btn-custom" href="#">Join Now</a>
-                <a class="btn btn-custom" href="">Donate</a>
+                <a class="btn btn-custom" href="event.php">Join Now</a>
+                <a class="btn btn-custom" href="#donate-section">Donate</a>
             </div>
         </div>
     </div>
@@ -643,27 +643,6 @@ include 'includes/header.php';
 
             ?>
 
-            <div class="col-lg-6">
-                <div class="event-item">
-                    <img src="img/event-2.jpg" alt="Image">
-                    <div class="event-content">
-                        <div class="event-meta">
-                            <p><i class="fa fa-calendar-alt"></i>01-Jan-45</p>
-                            <p><i class="far fa-clock"></i>8:00 - 10:00</p>
-                            <p><i class="fa fa-map-marker-alt"></i>Lyantonde Uganda</p>
-                        </div>
-                        <div class="event-text">
-                            <h3>For the Floody problems</h3>
-                            <p>
-                                Uganda facing the problem of floods, lets help raise the basket and collect some little
-                                funds for them join the cause
-                            </p>
-                            <a class="btn btn-custom" href="">Join Now</a>
-                            <a class="btn btn-custom" href="">Donate</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 </div>

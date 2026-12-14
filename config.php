@@ -5,6 +5,12 @@ $password = "z0gR^bA{e)rl";
 $database = "gecodini_gecoddatabase";
 if (!defined('base_url')) define('base_url', 'https://gecodinitiative.org/');
 
+// DPO Group Payment Credentials — replace with real values from DPO approval email
+define('DPO_COMPANY_TOKEN', 'YOUR_DPO_COMPANY_TOKEN');
+define('DPO_SERVICE_TYPE',  'YOUR_DPO_SERVICE_TYPE');
+define('DPO_API_URL',       'https://secure.3gdirectpay.com/API/v6/');
+define('DPO_PAY_URL',       'https://secure.3gdirectpay.com/payv2.php');
+
 $conn = mysqli_connect($hostname, $username, $password, $database);
 
 if (!$conn) {
